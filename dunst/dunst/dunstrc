@@ -1,0 +1,27 @@
+[global]
+    font = Iosevka 12
+    background = "#181818"
+    foreground = "#e4e4ef"
+    frame_color = "#f4ae03"
+    frame_width = 2
+    corner_radius = 0
+    geometry = "400x5-10+30"
+    padding = 10
+    horizontal_padding = 10
+    separator_color = "#f4ae03"
+    timeout = 5
+
+[urgency_low]
+    background = "#181818"
+    foreground = "#e4e4ef"
+    timeout = 3
+
+[urgency_normal]
+    background = "#181818"
+    foreground = "#e4e4ef"
+    timeout = 5
+
+[urgency_critical]
+    background = "#a40000"
+    foreground = "#e4e4ef"
+    timeout = 0
