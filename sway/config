@@ -1,0 +1,88 @@
+# Sway config
+set $mod Mod4
+font pango:Iosevka 12
+floating_modifier $mod normal
+bindsym $mod+Return exec foot
+bindsym Print exec ~/.config/sway/screenshot.sh
+bindsym $mod+w kill
+bindsym $mod+d exec wofi --show drun
+bindsym Mod1+Tab focus next
+bindsym Mod1+Shift+Tab focus prev
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+semicolon move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+q layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+1 workspace "1:cmd"
+bindsym $mod+2 workspace "2:web"
+bindsym $mod+3 workspace "3:code"
+bindsym $mod+4 workspace "4:files"
+bindsym $mod+5 workspace "5:music"
+bindsym $mod+6 workspace "6:misc"
+bindsym $mod+Shift+1 move container to workspace "1:cmd"
+bindsym $mod+Shift+2 move container to workspace "2:web"
+bindsym $mod+Shift+3 move container to workspace "3:code"
+bindsym $mod+Shift+4 move container to workspace "4:files"
+bindsym $mod+Shift+5 move container to workspace "5:music"
+bindsym $mod+Shift+6 move container to workspace "6:misc"
+bindsym $mod+Tab workspace next
+bindsym $mod+Shift+Tab workspace prev
+assign [app_id="foot"] "1:cmd"
+assign [app_id="brave-browser"] "2:web"
+assign [app_id="firefox"] "2:web"
+assign [app_id="google-chrome"] "2:web"
+assign [app_id="nvim"] "3:code"
+assign [app_id="ranger"] "4:files"
+assign [app_id="cmus"] "5:music"
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg exit'
+mode "resize" {
+    bindsym j resize shrink width 10px
+    bindsym k resize grow height 10px
+    bindsym l resize shrink height 10px
+    bindsym semicolon resize grow width 10px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+bindsym XF86AudioRaiseVolume exec pamixer -i 5
+bindsym XF86AudioLowerVolume exec pamixer -d 5
+bindsym XF86AudioMute exec pamixer -t
+bindsym XF86MonBrightnessUp exec brightnessctl set 10%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+bindsym $mod+Shift+x exec swaylock -c 181818
+exec swayidle -w \
+    timeout 300 'swaylock -c 181818' \
+    timeout 600 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"' \
+    before-sleep 'swaylock -c 181818'
+output * bg ~/Pictures/wallpaper.jpg fill
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+}
+
+

@@ -1,0 +1,11 @@
+font=Iosevka 12
+background-color=#181818
+text-color=#e4e4ef
+border-color=#f4ae03
+border-size=2
+border-radius=0
+width=400
+height=100
+margin=10
+padding=10
+default-timeout=5000
