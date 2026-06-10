@@ -21,3 +21,5 @@ alias grep='grep --color=auto'
 alias ..='cd ..'
 alias ...='cd ../..'# Created by newuser for 5.9
 alias nanopaste='xclip -o -selection clipboard | xclip -selection primary'
+export EDITOR=micro
+export VISUAL=micro

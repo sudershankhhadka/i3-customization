@@ -52,7 +52,7 @@ assign [app_id="google-chrome"] "2:web"
 assign [app_id="nvim"] "3:code"
 assign [app_id="ranger"] "4:files"
 assign [app_id="cmus"] "5:music"
-bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg exit'
 mode "resize" {
     bindsym j resize shrink width 10px
@@ -86,3 +86,17 @@ input type:touchpad {
 }
 
 
+exec mako
+bar {
+    status_command i3status
+    font pango:Iosevka 13
+    colors {
+        background #181818
+        statusline #e4e4ef
+        separator  #f4ae03
+        focused_workspace  #f4ae03 #181818 #f4ae03
+        active_workspace   #181818 #181818 #e4e4ef
+        inactive_workspace #181818 #181818 #757575
+        urgent_workspace   #a40000 #a40000 #e4e4ef
+    }
+}
